@@ -4,6 +4,8 @@ A hands-on learning project following the official **Next.js App Router course**
 
 > Course: https://nextjs.org/learn
 
+[Project guide and source map](./project.md)
+
 ## What's in here
 
 - **Data layer** (`app/lib/data.ts`) — typed Postgres queries for revenue, latest invoices, card aggregates, filtered/paginated invoices and customers, using the `postgres` client.
@@ -20,6 +22,20 @@ flowchart LR
     DL --> PG[(Postgres)]
     NX --> UI[app/ui components]
 ```
+
+## Workflow and verification
+
+```mermaid
+flowchart TD
+    A(["Open a course data route"]) --> B["Check the intended operation"]
+    B --> C{"Creating fixtures?"}
+    C -->|Yes| D["Seed a disposable database"]
+    C -->|No| E["Inspect the query result"]
+    style A fill:#164e63,color:#fff,stroke:#0891b2
+    style C fill:#fef3c7,color:#78350f,stroke:#b45309
+```
+
+**Suggested check** — Use an isolated Postgres database and check row counts after seeding. Compare the query route with the typed helpers before connecting new dashboard components.
 
 ## Tech stack
 
