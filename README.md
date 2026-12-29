@@ -6,6 +6,12 @@ A hands-on learning project following the official **Next.js App Router course**
 
 [Project guide and source map](./project.md)
 
+## Implementation notes
+
+The data module contains separate reads for aggregates, recent invoices and paginated results. Check the same search term in the count and row queries before diagnosing pagination. The seed route writes data and belongs in a disposable course database.
+
+[Inspect data.ts](./app/lib/data.ts)
+
 ## What's in here
 
 - **Data layer** (`app/lib/data.ts`) — typed Postgres queries for revenue, latest invoices, card aggregates, filtered/paginated invoices and customers, using the `postgres` client.
@@ -15,25 +21,15 @@ A hands-on learning project following the official **Next.js App Router course**
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    B[Browser] --> NX[Next.js App Router]
-    NX --> DL[app/lib/data.ts<br/>typed SQL queries]
-    DL --> PG[(Postgres)]
-    NX --> UI[app/ui components]
-```
+![nextjs-dashboard — Architecture](docs/diagrams/readme-1.png)
+
+[Open full-size diagram](docs/diagrams/readme-1.png) · [Mermaid source](docs/diagrams/readme-1.mmd)
 
 ## Workflow and verification
 
-```mermaid
-flowchart TD
-    A(["Open a course data route"]) --> B["Check the intended operation"]
-    B --> C{"Creating fixtures?"}
-    C -->|Yes| D["Seed a disposable database"]
-    C -->|No| E["Inspect the query result"]
-    style A fill:#164e63,color:#fff,stroke:#0891b2
-    style C fill:#fef3c7,color:#78350f,stroke:#b45309
-```
+![nextjs-dashboard — Workflow and verification](docs/diagrams/readme-2.png)
+
+[Open full-size diagram](docs/diagrams/readme-2.png) · [Mermaid source](docs/diagrams/readme-2.mmd)
 
 **Suggested check** — Use an isolated Postgres database and check row counts after seeding. Compare the query route with the typed helpers before connecting new dashboard components.
 

@@ -1,0 +1,7 @@
+flowchart TD
+    A(["Open a course data route"]) --> B["Check the intended operation"]
+    B --> C{"Creating fixtures?"}
+    C -->|Yes| D["Seed a disposable database"]
+    C -->|No| E["Inspect the query result"]
+    style A fill:#164e63,color:#fff,stroke:#0891b2
+    style C fill:#fef3c7,color:#78350f,stroke:#b45309

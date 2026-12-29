@@ -1,0 +1,5 @@
+flowchart TD
+    B[Browser] --> NX[Next.js App Router]
+    NX --> DL[app/lib/data.ts<br/>typed SQL queries]
+    DL --> PG[(Postgres)]
+    NX --> UI[app/ui components]
